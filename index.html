@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Animasyon ve İllüstrasyon Portfolyosu</title>
+<title>H. Günseli Yenidoğan · Portfolyo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -73,6 +73,17 @@ nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.14)}
 .about p{margin:0;color:#d4ece8;max-width:60ch}
 .about ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .about li{background:rgba(255,255,255,.1);border-radius:12px;padding:12px 16px;font-weight:700}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:18px}.who img{width:72px;height:72px;border-radius:50%;border:3px solid rgba(255,255,255,.85)}
+.who b{display:block;font-family:"Baloo 2";font-size:22px;line-height:1.1}.who span{font-size:14px;color:#cfe8e3}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--acc);color:#fff;font-weight:800;text-decoration:none;border:2px solid var(--acc);overflow-wrap:anywhere}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.cv{background:var(--wall);color:var(--wallink)}.cv .head p{color:#cfe8e3}
+.cvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.cvcol{display:grid;gap:20px;align-content:start}
+.cv article{background:rgba(255,255,255,.08);border-radius:14px;padding:18px 20px}
+.cv h3{font-size:21px;color:#ffd2b5;margin-bottom:6px}.cv p{margin:0 0 6px;color:#e3f2ef}.cv .sub{font-weight:700;color:#fff}
+.cv ul{margin:0;padding-left:18px;display:grid;gap:6px;color:#e3f2ef}.cv b{color:#fff}.cv a{color:#ffd2b5}
 footer{padding:22px max(5vw,16px);text-align:center;color:var(--soft);font-size:14px}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(6,20,18,.94);display:none;grid-template-rows:minmax(0,1fr) auto;padding:clamp(12px,3vw,32px)}
 .lb.on{display:grid}
@@ -93,20 +104,22 @@ footer{padding:22px max(5vw,16px);text-align:center;color:var(--soft);font-size:
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#basla"><i></i>Portfolyo</a>
+  <a class="brand" href="#basla"><i></i>H. Günseli Yenidoğan</a>
   <nav aria-label="Bölümler">
     <a href="#calismalar">Çalışmalar</a>
     <a href="#calismalar" id="nav3d">Çizimden 3D’ye</a>
     <a href="#teknikler">Teknikler</a>
-    <a href="#hakkinda">Neler yapıyorum</a>
+    <a href="#ozgecmis">Özgeçmiş</a>
   </nav>
 </div></header>
 
 <section class="hero band" id="basla">
   <div class="wrap">
     <div>
+      <div class="who"><img src="img/profil.png" alt="H. Günseli Yenidoğan" width="72" height="72"><div><b>H. Günseli Yenidoğan</b><span>Görsel Sanatlar / Resim Öğretmeni · Sanat Eğitimi Yüksek Lisans</span></div></div>
       <h1>Karakter tasarımı, illüstrasyon ve animasyon</h1>
-      <p>Çocuk kitapları ve eğitim içerikleri için karakterler çiziyor, onları sahnelere yerleştiriyor ve hareketlendiriyorum. Sayfadaki her çalışmaya tıklayıp büyük boyutta inceleyebilirsiniz.</p>
+      <p>Eğitim içerikleri ve çocuk kitapları için karakterler çiziyor, onları sahnelere yerleştiriyor ve hareketlendiriyorum. Sayfadaki her çalışmaya tıklayıp büyük boyutta inceleyebilirsiniz.</p>
+      <div class="cta"><a class="btn" href="#ozgecmis">Özgeçmiş</a><a class="btn ghost" href="cv.html">CV’yi PDF olarak indir</a><a class="btn ghost" href="mailto:habisgunseli@gmail.com">habisgunseli@gmail.com</a></div>
       <div class="stats" id="stats"></div>
     </div>
     <div class="screen">
@@ -137,18 +150,32 @@ footer{padding:22px max(5vw,16px);text-align:center;color:var(--soft);font-size:
   </div>
 </section>
 
-<section class="about band" id="hakkinda">
+<section class="cv band" id="ozgecmis">
   <div class="wrap">
-    <div>
-      <h2>Neler yapıyorum</h2>
-      <p>Karakteri ilk eskizden duygu ifadelerine, kostümünden animasyon karelerine kadar geliştiriyorum. Aynı karakteri kitap sahnesinde, eğitim materyalinde ve animasyonda tutarlı biçimde kullanabiliyorum.</p>
+    <div class="head">
+      <div><h2>Özgeçmiş</h2><p>Görsel Sanatlar / Resim Öğretmeni · Görsel eğitim materyali ve dijital içerik geliştirme</p></div>
+      <a class="btn" href="cv.html">CV’yi aç / PDF indir</a>
     </div>
-    <ul>
-      <li>2D ve 3D eğitim animasyonları</li>
-      <li>Karakter tasarımı: ifade, poz ve kostüm sayfaları</li>
-      <li>Çocuk kitabı illüstrasyonu, arka plan ve obje çizimi</li>
-      <li>Ders ve soru görselleri (fen, sosyal, Türkçe, matematik)</li>
-    </ul>
+    <div class="cvgrid">
+      <div class="cvcol">
+        <article><h3>Profil</h3><p>MEB bünyesinde görsel sanatlar/resim öğretmeni; çizim, illüstrasyon, karakter ve sahne tasarımı, storyboard, 2D animasyon ve dijital eğitim içeriği üretiminde deneyimli. Eğitim kazanımlarını pedagojik görsel anlatıma dönüştürür; geleneksel, dijital ve yapay zekâ destekli üretimi birleştirir.</p></article>
+        <article><h3>Deneyim</h3><p class="sub">Milli Eğitim Bakanlığı · Görsel Sanatlar / Resim Öğretmeni</p><p>Sanat eğitimi, çizim/tasarım uygulamaları ve yaratıcı üretim çalışmaları. Eğitim içerikleri için illüstrasyon, karakter, sahne, storyboard ve animasyon; dijital materyal ve eğitim videosu içeriği; kurgu/montaj uyarlaması.</p></article>
+        <article><h3>Eğitim</h3><p class="sub">Dokuz Eylül Üniversitesi, Eğitim Bilimleri Enstitüsü</p><p>Güzel Sanatlar Eğitimi ABD · Sanat Eğitimi Yüksek Lisans (devam ediyor). Araştırma: sanat eğitimi, dijital sanat, yapay zekâ ve sanat, görsel öğrenme.</p></article>
+      </div>
+      <div class="cvcol">
+        <article><h3>Seçili projeler</h3><ul>
+          <li><b>EBA, 4. sınıf Matematik:</b> Yayımlanan içerik için özgün karakter tasarımı, sahne/görsel anlatım ve animasyon.</li>
+          <li><b>EBA, Kur’an-ı Kerim:</b> Ortaokul/lise ders içeriklerinde görsel yapılandırma, illüstrasyon ve animasyon.</li>
+          <li><b>Türkiye Yüzyılı Maarif Modeli:</b> Farklı derslerin örnek sınav senaryoları için görsel ve animasyon içeriği.</li>
+          <li><b>EBA içerik geliştirme:</b> Ortaokul/lise düzeyi derslere karakter, sahne, illüstrasyon ve hareketli içerik.</li></ul></article>
+        <article><h3>Yetkinlikler</h3><ul>
+          <li><b>İllüstrasyon:</b> Adobe Photoshop, Fresco, Clip Studio Paint, Illustrator</li>
+          <li><b>2D animasyon:</b> Moho, Vyond · <b>Video:</b> Premiere Pro, After Effects</li>
+          <li><b>Yapay zekâ:</b> AI destekli görsel/animasyon üretimi, varyasyon, karakter/stil sürekliliği</li>
+          <li><b>Uzmanlık:</b> kavram görselleştirme, eğitim illüstrasyonu, karakter/sahne, storyboard/kadraj, animasyon, etkileşimli eğitim materyali, video post prodüksiyonu</li></ul></article>
+        <article><h3>İletişim</h3><p>İzmir, Türkiye · <a href="mailto:habisgunseli@gmail.com">habisgunseli@gmail.com</a></p></article>
+      </div>
+    </div>
   </div>
 </section>
 
