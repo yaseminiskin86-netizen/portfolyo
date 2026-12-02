@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animasyon ve İllüstrasyon Portfolyosu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, picture-book; the work does the talking
+   IDEA: an illustrator's studio wall: paper sheets pinned on teal
+   PICTURE: the Elif-ba animation, large, as the opening spread
+   COLOUR and TYPE: teal wall, white paper, orange accent; Baloo 2 + Nunito
+   LAYOUT: teal hero with video, filter chips + masonry, one-scene-many-techniques scroller, lightbox */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8f7,#0d1f1d);--ink:light-dark(#14302d,#e8f2f0);--soft:light-dark(#4b6662,#a9c4bf);
+--wall:light-dark(#1f7a73,#123e3a);--wallink:#f3fbf9;--paper:#ffffff;--acc:#f0782d;--line:light-dark(#d5e3e0,#24423e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{position:sticky;top:0;z-index:20;background:var(--wall);color:var(--wallink);border-bottom:1px solid rgba(255,255,255,.12)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{font-family:"Baloo 2";font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--acc);display:inline-block}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.14)}
+.hero{background:var(--wall);color:var(--wallink);padding-top:clamp(24px,3vw,44px);padding-bottom:clamp(48px,6vw,96px);position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:40px;background:var(--bg);clip-path:polygon(0 100%,0 60%,8% 30%,18% 70%,30% 20%,44% 65%,58% 25%,72% 70%,86% 30%,100% 60%,100% 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3.5vw,48px);align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800}
+.hero p{margin:16px 0 0;max-width:52ch;font-size:17px;color:#d4ece8}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stats span{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:700}
+.stats b{color:#ffd2b5}
+.screen{position:relative;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 24px 60px -20px rgba(0,0,0,.55);aspect-ratio:16/9;z-index:1}
+.screen video{width:100%;height:100%;display:block;object-fit:cover}
+.screen .lbl{position:absolute;left:14px;top:14px;background:var(--acc);color:#fff;font-weight:800;font-size:14px;padding:4px 12px;border-radius:999px;pointer-events:none}
+.sound{position:absolute;right:14px;bottom:14px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:#14302d;font:700 15px Nunito,sans-serif;cursor:pointer}
+.sound:focus-visible,.chip:focus-visible,.card:focus-visible,.lb button:focus-visible,.sbtn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.head h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+.head p{margin:6px 0 0;color:var(--soft);max-width:60ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer;white-space:nowrap}
+.chip small{font-size:13px;opacity:.7;margin-left:4px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.grid{columns:3 300px;column-gap:22px}
+.card{break-inside:avoid;margin:0 0 22px;display:block;width:100%;padding:0;border:0;text-align:left;background:var(--paper);color:#14302d;border-radius:14px;overflow:hidden;cursor:zoom-in;box-shadow:0 2px 0 var(--line),0 14px 30px -18px rgba(10,40,36,.45);transition:transform .25s ease,box-shadow .25s ease;font:inherit}
+.card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 2px 0 var(--line),0 22px 40px -18px rgba(10,40,36,.55)}
+.card .ph{position:relative;background:#fff}
+.card img,.card video{display:block;width:100%;height:auto}
+.card .badge{position:absolute;left:10px;top:10px;background:var(--acc);color:#fff;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px;display:flex;align-items:center;gap:6px}
+.card .cap{padding:12px 16px 14px;border-top:1px solid #e7efed}
+.card h3{font-size:19px;font-weight:600}
+.card small{display:block;color:#56706c;font-size:14px;margin-top:2px}
+.card[hidden]{display:none}
+.styles{background:light-dark(#eaf2f0,#112a27)}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+.strip .card{flex:0 0 min(78vw,420px);margin:0;scroll-snap-align:start}
+.strip .card img{aspect-ratio:5/4;object-fit:cover}
+.sbtns{display:flex;gap:8px}
+.sbtn{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 18px Nunito;cursor:pointer}
+.about{background:var(--wall);color:var(--wallink)}
+.about .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
+.about h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;margin-bottom:8px}
+.about p{margin:0;color:#d4ece8;max-width:60ch}
+.about ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.about li{background:rgba(255,255,255,.1);border-radius:12px;padding:12px 16px;font-weight:700}
+footer{padding:22px max(5vw,16px);text-align:center;color:var(--soft);font-size:14px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(6,20,18,.94);display:none;grid-template-rows:minmax(0,1fr) auto;padding:clamp(12px,3vw,32px)}
+.lb.on{display:grid}
+.lb .stage{display:grid;place-items:center;min-height:0}
+.lb .stage img,.lb .stage video{max-width:100%;max-height:100%;border-radius:10px;object-fit:contain}
+.lb .stage img{background:#fff}
+.lb .stage video{background:#000;width:min(100%,1280px)}
+.lb .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;padding-top:14px;flex-wrap:wrap}
+.lb .bar h3{font-size:20px}.lb .bar small{color:#a9c4bf;font-size:14px}
+.lb .btns{display:flex;gap:8px;align-items:center}
+.lb .count{color:#a9c4bf;font-size:14px;margin-right:6px;white-space:nowrap}
+.lb button{min-width:44px;min-height:44px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font:800 18px Nunito,sans-serif;cursor:pointer;padding:0 14px}
+.lb button:hover{background:rgba(255,255,255,.24)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){nav{display:none}.grid{columns:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#basla"><i></i>Portfolyo</a>
+  <nav aria-label="Bölümler">
+    <a href="#calismalar">Çalışmalar</a>
+    <a href="#teknikler">Teknikler</a>
+    <a href="#hakkinda">Neler yapıyorum</a>
+  </nav>
+</div></header>
+
+<section class="hero band" id="basla">
+  <div class="wrap">
+    <div>
+      <h1>Karakter tasarımı, illüstrasyon ve animasyon</h1>
+      <p>Çocuk kitapları ve eğitim içerikleri için karakterler çiziyor, onları sahnelere yerleştiriyor ve hareketlendiriyorum. Sayfadaki her çalışmaya tıklayıp büyük boyutta inceleyebilirsiniz.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="screen">
+      <video id="hv" src="vid/elifba.mp4" poster="img/elifba-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+      <span class="lbl">Animasyon</span>
+      <button class="sound" id="snd" type="button" aria-pressed="false">Sesi aç</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="calismalar">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Çalışmalar</h2><p>Animasyonlar sayfada kendiliğinden oynar. Sesli izlemek ya da büyütmek için tıklayın; ok tuşlarıyla aralarında gezinebilirsiniz.</p></div>
+    </div>
+    <div class="chips" role="group" aria-label="Kategori" id="chips" style="margin-bottom:22px"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band styles" id="teknikler">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Bir sahne, dokuz teknik</h2><p>Aynı hikâye anını farklı tekniklerle yeniden çizdim: sulu boya, mürekkep, renkli kalem, yağlı boya, kurşun kalem ve daha fazlası.</p></div>
+      <div class="sbtns"><button class="sbtn" type="button" id="sprev" aria-label="Önceki teknik">←</button><button class="sbtn" type="button" id="snext" aria-label="Sonraki teknik">→</button></div>
+    </div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Teknik çalışmaları"></div>
+  </div>
+</section>
+
+<section class="about band" id="hakkinda">
+  <div class="wrap">
+    <div>
+      <h2>Neler yapıyorum</h2>
+      <p>Karakteri ilk eskizden duygu ifadelerine, kostümünden animasyon karelerine kadar geliştiriyorum. Aynı karakteri kitap sahnesinde, eğitim materyalinde ve animasyonda tutarlı biçimde kullanabiliyorum.</p>
+    </div>
+    <ul>
+      <li>2D ve 3D eğitim animasyonları</li>
+      <li>Karakter tasarımı: ifade, poz ve kostüm sayfaları</li>
+      <li>Çocuk kitabı illüstrasyonu, arka plan ve obje çizimi</li>
+      <li>Ders ve soru görselleri (fen, sosyal, Türkçe, matematik)</li>
+    </ul>
+  </div>
+</section>
+
+<footer>© 2026 · Tüm çizimler ve animasyonlar bana aittir.</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Çalışma görüntüleyici">
+  <div class="stage" id="stage"></div>
+  <div class="bar">
+    <div><h3 id="lbt"></h3><small id="lbs"></small></div>
+    <div class="btns">
+      <span class="count" id="lbc"></span>
+      <button type="button" id="prev" aria-label="Önceki">←</button>
+      <button type="button" id="next" aria-label="Sonraki">→</button>
+      <button type="button" id="close" aria-label="Kapat">✕</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const A='Animasyon',K='Karakter',I='Kitap illüstrasyonu',E='Eğitim görselleri',B='Arka plan',O='Obje çizimleri',D='3D';
+const works=[
+ {t:'Fotosentez deneyi',s:'2D eğitim animasyonu · fen',c:A,v:'fotosentez-anim'},
+ {t:'Elif-ba ağacı',s:'3D animasyon · uygulama girişi',c:A,v:'elifba'},
+ {t:'Köpek peşinde',s:'Sulu boya sahne animasyonu',c:A,v:'sulu-boya-anim'},
+ {t:'Köprüdeki kız',s:'2D karakter animasyonu',c:A,v:'kopru-anim'},
+ {t:'Halterci',s:'Storyboard’dan animasyona',c:A,v:'halter-anim'},
+ {t:'Koşu yarışı',s:'Matematik problemi animasyonu',c:A,v:'kosu-anim'},
+ {t:'Can Dede kuyumcuda',s:'2D hikâye animasyonu · sahne 2',c:A,v:'can-dede-anim'},
+ {t:'Eğitim uygulaması tanıtımı',s:'Dikey tanıtım videosu · reels, 30 sn',c:A,v:'reel-anim'},
+ {t:'Düzlem nedir?',s:'2D eğitim animasyonu · matematik, 40 sn',c:A,v:'duzlem-anim'},
+ {t:'Markette alışveriş',s:'2D hikâye animasyonu · 35 sn',c:A,v:'market-anim'},
+ {t:'Karpuz alırken',s:'2D hikâye animasyonu · market sahnesi',c:A,v:'market-karpuz-anim'},
+ {t:'Ada ve Can hediye paketi yapıyor',s:'2D karakter animasyonu · sınıf',c:A,v:'hediye-paketi-anim'},
+ {t:'Küpün açınımı',s:'Geometri animasyonu · katlanarak küp oluşuyor',c:A,v:'kup-acinim-anim'},
+ {t:'Eş küplerle yapılar',s:'Geometri animasyonu · çizimden yapıya',c:A,v:'kup-kiz-anim'},
+ {t:'Küp boyama',s:'Geometri animasyonu · desen eşleştirme',c:A,v:'kup-boyama-anim'},
+ {t:'Eksik küpler',s:'Geometri animasyonu · adım adım tamamlama',c:A,v:'eksik-kup-anim'},
+ {t:'Robot ve çocuklar',s:'2D eğitim animasyonu · sınıf sahnesi',c:A,v:'robot-sinif-anim'},
+ {t:'Basit makineler',s:'Eğitim animasyonu · fen',c:A,v:'basit-makine-anim'},
+ {t:'İnşaat işçisi',s:'Matematik problemi animasyonu',c:A,v:'isci-anim'},
+ {t:'Ada başardıkça ilerliyor',s:'İlerleme yolu animasyonu',c:A,v:'ada-yol-anim'},
+ {t:'Tüy kalem',s:'Kısa animasyon döngüsü',c:A,v:'kitap-tuy'},
+ {t:'Kaşif kız: duygu ifadeleri',s:'Karakter tasarımı · mutlu, üzgün, kızgın',c:K,i:'kasif-kiz'},
+ {t:'Makarna Günü',s:'Kitap illüstrasyonu · Pembe Diken mutfakta',c:I,i:'kirpi'},
+ {t:'Yumurtadan çıkış',s:'Animasyon kareleri · 5 aşama',c:A,i:'yumurta-kareler'},
+ {t:'Fotosentez: hipotezler',s:'Eğitim görseli · fen',c:E,i:'fen-6'},
+ {t:'Ada',s:'Karakter tasarımı',c:K,i:'ada'},
+ {t:'Köstebek',s:'Kitap illüstrasyonu · konuşma balonlu sahne',c:I,i:'kostebek'},
+ {t:'Halterci ve dünya',s:'İllüstrasyon · kurşun kalem ve dijital boya',c:I,i:'halterci-dunya'},
+ {t:'Halterci: storyboard',s:'Animasyon storyboard’u · 5 kare',c:A,i:'halter-storyboard'},
+ {t:'Meraklı Cafer ve Kara Şimşek',s:'Kitap kapağı',c:I,i:'cafer-kapak'},
+ {t:'Dinozor ve yanardağ',s:'Kitap illüstrasyonu',c:I,i:'dinozor-sahne'},
+ {t:'Penguen ve balıkçı',s:'8 karelik resimli hikâye',c:I,i:'penguen-hikaye'},
+ {t:'Bebek dinozor: poz sayfası',s:'Karakter tasarımı',c:K,i:'dino-pozlar'},
+ {t:'Meraklı Cafer: elma ev',s:'Kitap illüstrasyonu',c:I,i:'cafer-elma-ev'},
+ {t:'Geri dönüşüm',s:'Eğitim görseli · Türkçe sorusu, 4 kare',c:E,i:'turkce-geri-donusum-1'},
+ {t:'Ada’nın babası',s:'Karakter tasarımı',c:K,i:'baba'},
+ {t:'Yılbaşı',s:'İllüstrasyon',c:I,i:'yilbasi'},
+ {t:'Fotosentez: Yiğit',s:'Eğitim görseli · ışık hipotezi',c:E,i:'fen-4'},
+ {t:'Kırmızı çatılı ev',s:'Arka plan',c:B,i:'ev'},
+ {t:'Ada’nın babası: gazete',s:'Kitap illüstrasyonu',c:I,i:'baba-gazete'},
+ {t:'Elektrik devresi sorusu',s:'Eğitim görseli · fen',c:E,i:'fen-soru-devre'},
+ {t:'Köprüdeki kız',s:'Sahne illüstrasyonu',c:I,i:'kopru-kiz'},
+ {t:'Hırka',s:'Kostüm tasarımı',c:K,i:'kiyafet-hirka'},
+ {t:'Arılar',s:'Kitap illüstrasyonu',c:I,i:'arilar'},
+ {t:'Fotosentez: Zeynep',s:'Eğitim görseli · sıcaklık hipotezi',c:E,i:'fen-2'},
+ {t:'Piknik alanı',s:'Arka plan',c:B,i:'piknik'},
+ {t:'Meraklı Cafer: yakın plan',s:'Karakter',c:K,i:'cafer-yakin'},
+ {t:'Geri dönüşüm fabrikası',s:'Eğitim görseli · Türkçe sorusu, 4 kare',c:E,i:'turkce-geri-donusum-2'},
+ {t:'Kapüşonlu mont',s:'Kostüm tasarımı',c:K,i:'kiyafet-mont'},
+ {t:'Sınıf',s:'Arka plan',c:B,i:'sinif-1'},
+ {t:'Fotosentez: Burak',s:'Eğitim görseli · su hipotezi',c:E,i:'fen-3'},
+ {t:'Tiyatro sahnesi',s:'Arka plan',c:B,i:'tiyatro-sahne'},
+ {t:'3D karakter',s:'3D modelleme · render',c:D,i:'3d-karakter'},
+ {t:'Boy ölçümü sorusu',s:'Eğitim görseli · fen',c:E,i:'fen-soru-boy'},
+ {t:'Kazak',s:'Kostüm tasarımı · desen',c:K,i:'kiyafet-kazak'},
+ {t:'İstanbul’dan dünyaya',s:'Eğitim görseli · sosyal bilgiler, 4 kare',c:E,i:'egitim-sosyal-1'},
+ {t:'Sınıf (sıcak renkler)',s:'Arka plan · renk varyasyonu',c:B,i:'sinif-2'},
+ {t:'Fotosentez: deney düzeneği',s:'Eğitim görseli · tablo',c:E,i:'fen-5'},
+ {t:'Küçük kral',s:'Eğitim görseli · sosyal bilgiler, 4 kare',c:E,i:'egitim-sosyal-2'},
+ {t:'Fotosentez: ışık, su, sıcaklık',s:'Eğitim görseli · fen',c:E,i:'fen-1'},
+ {t:'Mevsimler ve hastalıklar',s:'Eğitim görseli · İngilizce, karakter serisi',c:E,i:'ingilizce-mevsim-hastalik'},
+ {t:'Sağlıklı yaşam',s:'Eğitim görseli · Türkçe sorusu, 4 kare',c:E,i:'turkce-saglikli-yasam'},
+ {t:'Common illnesses',s:'İngilizce çalışma kâğıdı',c:E,i:'ingilizce-calisma-kagidi'},
+ {t:'İşçi ve demir çubuk',s:'Matematik sorusu · 4 kare',c:E,i:'mat-soru-isci'},
+ {t:'İstanbul–Ankara yolculuğu',s:'Matematik sorusu · 3 kare',c:E,i:'mat-soru-yol'},
+ {t:'Karpuz',s:'Obje çizimi',c:O,i:'obje-karpuz'},
+ {t:'Pirinç',s:'Obje çizimi · ambalaj',c:O,i:'obje-pirinc'},
+ {t:'Kereviz',s:'Obje çizimi',c:O,i:'obje-kereviz'},
+ {t:'Tereyağı',s:'Obje çizimi · ambalaj',c:O,i:'obje-tereyagi'},
+ {t:'Leblebi',s:'Obje çizimi',c:O,i:'obje-leblebi'},
+ {t:'Kereviz poşeti',s:'Obje çizimi',c:O,i:'obje-kereviz-poset'},
+ {t:'Şövaledeki manzara',s:'Obje çizimi · animasyon sahnesi için',c:O,i:'manzara-sovale'},
+ {t:'Yapboz',s:'Eğitim görseli · düzlem animasyonu için',c:E,i:'yapboz'},
+ {t:'Kız karakter',s:'Karakter tasarımı · animasyon karakteri',c:K,i:'karakter-kiz-kol'},
+ {t:'Türkiye haritası',s:'Eğitim görseli · il sınırları',c:E,i:'turkiye-harita'},
+ {t:'Halı',s:'Obje çizimi · desen',c:O,i:'obje-hali'},
+ {t:'Yumurtadaki dinozor',s:'Animasyon için ara kare',c:K,i:'yumurta'}
+];
+const styles=[
+ {t:'Sulu boya',s:'Mürekkep çizgi ve sulu boya',i:'stil-sulu-boya-1'},
+ {t:'Yumuşak sulu boya',s:'Pastel tonlar, beyaz zemin',i:'stil-yumusak'},
+ {t:'Mürekkep lekeleri',s:'Sıçratma ve hızlı çizgi',i:'stil-murekkep'},
+ {t:'Parkta',s:'Detaylı sulu boya sahne',i:'stil-park'},
+ {t:'Renkli kalem',s:'Kurşun kalem ve renkli kalem',i:'stil-renkli-kalem'},
+ {t:'Yağlı boya',s:'Fırça dokulu',i:'stil-yagli-boya'},
+ {t:'Desenli guaj',s:'Süslemeli, dokulu yüzeyler',i:'stil-desenli'},
+ {t:'Dört kare',s:'Çizgi roman akışı',i:'stil-dort-kare'},
+ {t:'Kurşun kalem',s:'Kareli defter üzerine',i:'stil-kursun-kalem'}
+];
+const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const src=w=>w.v?`vid/${w.v}.mp4`:`img/${w.i}.webp`, poster=w=>w.v?`img/${w.v}-poster.jpg`:`img/${w.i}.webp`;
+const grid=document.getElementById('grid'),chips=document.getElementById('chips'),strip=document.getElementById('strip');
+const nV=works.filter(w=>w.v).length,nI=works.length-nV+styles.length;
+document.getElementById('stats').innerHTML=`<span><b>${nV}</b> animasyon</span><span><b>${nI}</b> çizim</span><span>2D · 3D · eğitim</span>`;
+const cats=['Tümü',A,K,I,E,B,O,D];
+chips.innerHTML=cats.map((c,k)=>{const n=c==='Tümü'?works.length:works.filter(w=>w.c===c).length;return `<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${k===0}">${esc(c)}<small>${n}</small></button>`}).join('');
+const play='<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z" fill="#fff"/></svg>';
+grid.innerHTML=works.map((w,k)=>`<button class="card" type="button" data-g="w" data-k="${k}" data-c="${esc(w.c)}" aria-label="${esc(w.t)}: büyüt">
+ <div class="ph">${w.v?`<video data-src="${esc(src(w))}" poster="${esc(poster(w))}" muted loop playsinline preload="none"></video><span class="badge">${play}Animasyon</span>`:`<img src="${esc(src(w))}" alt="${esc(w.t)}" loading="${k<6?'eager':'lazy'}">`}</div>
+ <div class="cap"><h3>${esc(w.t)}</h3><small>${esc(w.s)}</small></div></button>`).join('');
+strip.innerHTML=styles.map((w,k)=>`<button class="card" type="button" data-g="s" data-k="${k}" aria-label="${esc(w.t)}: büyüt"><div class="ph"><img src="img/${esc(w.i)}.webp" alt="${esc(w.t)}" loading="lazy"></div><div class="cap"><h3>${esc(w.t)}</h3><small>${esc(w.s)}</small></div></button>`).join('');
+/* inline videos play only while visible */
+const vids=[...grid.querySelectorAll('video')];
+const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});}else v.pause();}},{rootMargin:'120px'});
+vids.forEach(v=>io.observe(v));
+let cur='Tümü';
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.c;
+ chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ grid.querySelectorAll('.card').forEach(x=>x.hidden=!(cur==='Tümü'||x.dataset.c===cur));});
+const lb=document.getElementById('lb'),stage=document.getElementById('stage'),hv=document.getElementById('hv');
+let grp='w',idx=0,last=null;
+const list=()=>grp==='s'?styles.map((_,k)=>k):[...grid.querySelectorAll('.card:not([hidden])')].map(x=>+x.dataset.k);
+function show(k){idx=k;const w=grp==='s'?styles[k]:works[k];
+ stage.innerHTML=w.v?`<video src="${esc(src(w))}" poster="${esc(poster(w))}" controls autoplay loop playsinline></video>`:`<img src="img/${esc(w.i)}.webp" alt="${esc(w.t)}">`;
+ document.getElementById('lbt').textContent=w.t;document.getElementById('lbs').textContent=w.s;
+ const l=list();document.getElementById('lbc').textContent=`${l.indexOf(k)+1} / ${l.length}`;}
+function open(g,k){last=document.activeElement;grp=g;hv.pause();vids.forEach(v=>v.pause());show(k);lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('close').focus();}
+function close(){lb.classList.remove('on');stage.innerHTML='';document.body.style.overflow='';hv.play().catch(()=>{});vids.forEach(v=>{if(v.src&&v.getBoundingClientRect().top<innerHeight)v.play().catch(()=>{})});if(last)last.focus();}
+function step(d){const l=list();let p=l.indexOf(idx);if(p<0)p=0;show(l[(p+d+l.length)%l.length]);}
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c&&!lb.contains(c))open(c.dataset.g,+c.dataset.k);});
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+document.getElementById('close').onclick=close;
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===stage)close();});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
+ if(e.key==='Escape')close();else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);});
+const sw=()=>(strip.querySelector('.card')?.offsetWidth||400)+18;
+document.getElementById('sprev').onclick=()=>strip.scrollBy({left:-sw(),behavior:'smooth'});
+document.getElementById('snext').onclick=()=>strip.scrollBy({left:sw(),behavior:'smooth'});
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();strip.scrollBy({left:sw(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();strip.scrollBy({left:-sw(),behavior:'smooth'})}});
+const snd=document.getElementById('snd');
+snd.addEventListener('click',()=>{hv.muted=!hv.muted;if(!hv.muted)hv.play().catch(()=>{});
+ snd.setAttribute('aria-pressed',!hv.muted);snd.textContent=hv.muted?'Sesi aç':'Sesi kapat';});
+}
+</script>
+</body>
+</html>
