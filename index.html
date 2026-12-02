@@ -96,6 +96,7 @@ footer{padding:22px max(5vw,16px);text-align:center;color:var(--soft);font-size:
   <a class="brand" href="#basla"><i></i>Portfolyo</a>
   <nav aria-label="Bölümler">
     <a href="#calismalar">Çalışmalar</a>
+    <a href="#calismalar" id="nav3d">Çizimden 3D’ye</a>
     <a href="#teknikler">Teknikler</a>
     <a href="#hakkinda">Neler yapıyorum</a>
   </nav>
@@ -168,8 +169,11 @@ footer{padding:22px max(5vw,16px);text-align:center;color:var(--soft);font-size:
 
 <script>
 {
-const A='Animasyon',K='Karakter',I='Kitap illüstrasyonu',E='Eğitim görselleri',B='Arka plan',O='Obje çizimleri',D='3D';
+const A='Animasyon',K='Karakter',I='Kitap illüstrasyonu',E='Eğitim görselleri',B='Arka plan',O='Obje çizimleri',D='Çizimden 3D’ye';
 const works=[
+ {t:'Halterci: çizimden 3D’ye',s:'2D storyboard karakterinden 3D model · yürüme animasyonu',c:D,v:'3d-halterci'},
+ {t:'Yumurtadaki dinozor: çizimden 3D’ye',s:'2D çizimden 3D modele dönüştürme süreci',c:D,v:'3d-yumurta'},
+ {t:'Karakterler: çizimden 3D’ye',s:'2D karakterlerden 3D model ve animasyon süreci',c:D,v:'3d-karakterler'},
  {t:'Fotosentez deneyi',s:'2D eğitim animasyonu · fen',c:A,v:'fotosentez-anim'},
  {t:'Elif-ba ağacı',s:'3D animasyon · uygulama girişi',c:A,v:'elifba'},
  {t:'Köpek peşinde',s:'Sulu boya sahne animasyonu',c:A,v:'sulu-boya-anim'},
@@ -222,9 +226,6 @@ const works=[
  {t:'Sınıf',s:'Arka plan',c:B,i:'sinif-1'},
  {t:'Fotosentez: Burak',s:'Eğitim görseli · su hipotezi',c:E,i:'fen-3'},
  {t:'Tiyatro sahnesi',s:'Arka plan',c:B,i:'tiyatro-sahne'},
- {t:'Halterci: çizimden 3D’ye',s:'2D storyboard karakterinden 3D model · yürüme animasyonu',c:D,v:'3d-halterci'},
- {t:'Yumurtadaki dinozor: çizimden 3D’ye',s:'2D çizimden 3D modele dönüştürme süreci',c:D,v:'3d-yumurta'},
- {t:'Karakterler: çizimden 3D’ye',s:'2D karakterlerden 3D model ve animasyon süreci',c:D,v:'3d-karakterler'},
  {t:'3D karakter',s:'3D modelleme · render',c:D,i:'3d-karakter'},
  {t:'Boy ölçümü sorusu',s:'Eğitim görseli · fen',c:E,i:'fen-soru-boy'},
  {t:'Kazak',s:'Kostüm tasarımı · desen',c:K,i:'kiyafet-kazak'},
@@ -303,6 +304,7 @@ const sw=()=>(strip.querySelector('.card')?.offsetWidth||400)+18;
 document.getElementById('sprev').onclick=()=>strip.scrollBy({left:-sw(),behavior:'smooth'});
 document.getElementById('snext').onclick=()=>strip.scrollBy({left:sw(),behavior:'smooth'});
 strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();strip.scrollBy({left:sw(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();strip.scrollBy({left:-sw(),behavior:'smooth'})}});
+document.getElementById('nav3d').addEventListener('click',()=>{const b=chips.querySelector(`[data-c="${D}"]`);if(b)b.click();});
 const snd=document.getElementById('snd');
 snd.addEventListener('click',()=>{hv.muted=!hv.muted;if(!hv.muted)hv.play().catch(()=>{});
  snd.setAttribute('aria-pressed',!hv.muted);snd.textContent=hv.muted?'Sesi aç':'Sesi kapat';});
